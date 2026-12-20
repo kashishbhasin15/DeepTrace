@@ -43,3 +43,6 @@ uploads/
 
 # Git backups
 .git-backup-preserved/
+
+
+!Backend/render-ml/vit.onnx
