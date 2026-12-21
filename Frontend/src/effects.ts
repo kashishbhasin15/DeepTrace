@@ -266,107 +266,107 @@ export function effects() {
     };
     img.src = IM[8];
   }
-/* Smooth glowing cursor tail */
-(() => {
-  const canvas = document.getElementById("gc") as HTMLCanvasElement;
-  if (!canvas) return;
+// /* Smooth glowing cursor tail */
+// (() => {
+//   const canvas = document.getElementById("gc") as HTMLCanvasElement;
+//   if (!canvas) return;
 
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
+//   const ctx = canvas.getContext("2d");
+//   if (!ctx) return;
 
-  const dpr = Math.min(window.devicePixelRatio, 2);
+//   const dpr = Math.min(window.devicePixelRatio, 2);
 
-  function resize() {
-    canvas.width = window.innerWidth * dpr;
-    canvas.height = window.innerHeight * dpr;
+//   function resize() {
+//     canvas.width = window.innerWidth * dpr;
+//     canvas.height = window.innerHeight * dpr;
 
-    canvas.style.width = "100vw";
-    canvas.style.height = "100vh";
-  }
+//     canvas.style.width = "100vw";
+//     canvas.style.height = "100vh";
+//   }
 
-  resize();
+//   resize();
 
-  window.addEventListener("resize", resize, { signal });
+//   window.addEventListener("resize", resize, { signal });
 
-  const mouse = { x: 0, y: 0 };
+//   const mouse = { x: 0, y: 0 };
 
-  const trail = Array.from({ length: 35 }, () => ({
-    x: 0,
-    y: 0,
-  }));
+//   const trail = Array.from({ length: 35 }, () => ({
+//     x: 0,
+//     y: 0,
+//   }));
 
-  let initialized = false;
+//   let initialized = false;
 
-  window.addEventListener(
-    "pointermove",
-    (e) => {
-      if (e.pointerType === "touch") return;
+//   window.addEventListener(
+//     "pointermove",
+//     (e) => {
+//       if (e.pointerType === "touch") return;
 
-      mouse.x = e.clientX * dpr;
-      mouse.y = e.clientY * dpr;
+//       mouse.x = e.clientX * dpr;
+//       mouse.y = e.clientY * dpr;
 
-      if (!initialized) {
-        trail.forEach((point) => {
-          point.x = mouse.x;
-          point.y = mouse.y;
-        });
+//       if (!initialized) {
+//         trail.forEach((point) => {
+//           point.x = mouse.x;
+//           point.y = mouse.y;
+//         });
 
-        initialized = true;
-      }
-    },
-    { passive: true, signal }
-  );
+//         initialized = true;
+//       }
+//     },
+//     { passive: true, signal }
+//   );
 
-  function animate() {
-    frame(animate);
+//   function animate() {
+//     frame(animate);
 
-    if (!initialized || !ctx) return;
+//     if (!initialized || !ctx) return;
 
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+//     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    let x = mouse.x;
-    let y = mouse.y;
+//     let x = mouse.x;
+//     let y = mouse.y;
 
-    trail.forEach((point) => {
-      point.x += (x - point.x) * 0.4;
-      point.y += (y - point.y) * 0.4;
+//     trail.forEach((point) => {
+//       point.x += (x - point.x) * 0.4;
+//       point.y += (y - point.y) * 0.4;
 
-      x = point.x;
-      y = point.y;
-    });
+//       x = point.x;
+//       y = point.y;
+//     });
 
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    ctx.globalCompositeOperation = "lighter";
+//     ctx.lineCap = "round";
+//     ctx.lineJoin = "round";
+//     ctx.globalCompositeOperation = "lighter";
 
-    const layers = [
-      { width: 18, color: "60, 100, 255", opacity: 0.07 },
-      { width: 9, color: "80, 150, 255", opacity: 0.18 },
-      { width: 4, color: "100, 200, 255", opacity: 0.65 },
-      { width: 1.8, color: "210, 245, 255", opacity: 1 },
-    ];
+//     const layers = [
+//       { width: 18, color: "60, 100, 255", opacity: 0.07 },
+//       { width: 9, color: "80, 150, 255", opacity: 0.18 },
+//       { width: 4, color: "100, 200, 255", opacity: 0.65 },
+//       { width: 1.8, color: "210, 245, 255", opacity: 1 },
+//     ];
 
-    for (const layer of layers) {
-      for (let i = 0; i < trail.length - 1; i++) {
-        const progress = 1 - i / trail.length;
+//     for (const layer of layers) {
+//       for (let i = 0; i < trail.length - 1; i++) {
+//         const progress = 1 - i / trail.length;
 
-        ctx.beginPath();
+//         ctx.beginPath();
 
-        ctx.strokeStyle =
-          `rgba(${layer.color},${layer.opacity * progress})`;
+//         ctx.strokeStyle =
+//           `rgba(${layer.color},${layer.opacity * progress})`;
 
-        ctx.lineWidth = layer.width * progress * dpr;
+//         ctx.lineWidth = layer.width * progress * dpr;
 
-        ctx.moveTo(trail[i].x, trail[i].y);
-        ctx.lineTo(trail[i + 1].x, trail[i + 1].y);
+//         ctx.moveTo(trail[i].x, trail[i].y);
+//         ctx.lineTo(trail[i + 1].x, trail[i + 1].y);
 
-        ctx.stroke();
-      }
-    }
-  }
+//         ctx.stroke();
+//       }
+//     }
+//   }
 
-  animate();
-})();
+//   animate();
+// })();
   const dtMain = document.querySelector<HTMLElement>(".dt-main")!,
     dtOpen = document.querySelector<HTMLElement>(".dt-open")!,
     dtCont = document.querySelector<HTMLElement>(".dt-content")!,

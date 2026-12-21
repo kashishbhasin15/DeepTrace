@@ -50,7 +50,7 @@ function App() {
   return (
     <>
       <div id="bar"></div>
-      <canvas id="gc"></canvas>
+      {/* <canvas id="gc"></canvas> */}
       <nav className="glass">
         <a
           className="dtlogo"
